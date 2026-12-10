@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from app.api.routes.health import router as health_router
+
 app = FastAPI(
     title="Cloud Inventory Management Platform",
     description="Inventory management API for video games",
@@ -11,7 +13,5 @@ app = FastAPI(
 def root():
     return {"message": "Cloud Inventory Management Platform"}
 
+app.include_router(health_router)
 
-@app.get("/health")
-def health_check():
-    return {"status": "healthy"}
